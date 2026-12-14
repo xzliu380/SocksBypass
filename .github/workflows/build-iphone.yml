@@ -42,20 +42,7 @@ jobs:
           binary="$app/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")"
 
           xcrun lipo "$binary" -verify_arch arm64
-          xcrun vtool -show-build "$binary" | grep -Ei 'platform[[:space:]]+IOS[[:space:]]*
-
-          mkdir -p "$stage/Payload"
-          ditto "$app" "$stage/Payload/SocksBypass.app"
-          (cd "$stage" && ditto -c -k --keepParent Payload "$GITHUB_WORKSPACE/SocksBypass.ipa")
-          unzip -t "$GITHUB_WORKSPACE/SocksBypass.ipa" >/dev/null
-
-      - name: Upload IPA
-        uses: actions/upload-artifact@v4
-        with:
-          name: SocksBypass-unsigned
-          path: SocksBypass.ipa
-          if-no-files-found: error
-
+          xcrun vtool -show-build "$binary" | grep -Ei 'platform[[:space:]]+IOS[[:space:]]*$'
 
           mkdir -p "$stage/Payload"
           ditto "$app" "$stage/Payload/SocksBypass.app"
